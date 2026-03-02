@@ -1,6 +1,4 @@
-#  157816279
-from typing import List
-
+# 157816279
 
 def min_platforms(weights: List[int], limit: int) -> int:
 
@@ -12,14 +10,11 @@ def min_platforms(weights: List[int], limit: int) -> int:
 
     while left <= right:
         #  Если самый лёгкий и самый тяжёлый помещаются вместе
+        platforms += 1
         if weights[left] + weights[right] <= limit:
             left += 1
-            right -= 1
-        else:
-            #  Иначе берём только тяжёлого
-            right -= 1
-        platforms += 1
-    
+        right -= 1
+
     return platforms
 
 
